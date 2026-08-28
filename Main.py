@@ -1,17 +1,27 @@
 expenses = []
 
-income = float(input("Income:"))
+
 
 total_expenses = 0
 
 while True:
 
-    print("")
-    print("Current Balance:", income - total_expenses)
+    print("===== PERSONAL FINANCE TRACKER =====")
 
-    category = input("Expense category: (Q to quit)")
+    print("1. Add expense")
+    print("2. Show balance")
+    print("3. Quit")
+    choice = int(input("Choose:"))
 
-    if category == "Q":
+    if choice == "1":
+        income = float(input("Income:"))
+        expense = float(input("Expense cost:"))
+
+    elif choice == "2":
+        print("")
+        print("Current Balance:", income - total_expenses)
+
+    elif choice == "3":
         break
 
     expense = float(input("Expense cost:"))
