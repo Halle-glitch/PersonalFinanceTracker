@@ -30,29 +30,45 @@ def show_expenses():
         print(expense_data["category"])
         print(expense_data["expense"])
 
+def category_summary():
+
+    category_totals = {}
+
+    for expense_data in expenses:
+
+        if expense_data["category"] in category_totals:
+            category_totals[expense_data["category"]] = category_totals[expense_data["category"]] + expense_data["expense"]
+        else:
+            category_totals[expense_data["category"]] = expense_data["expense"]
+
+    print("===== CATEGORY SUMMARY =====")
+
+    for category in category_totals:
+        print(f"{category}: £{category_totals[category]:.2f}") 
+
 while True:
 
     print("===== PERSONAL FINANCE TRACKER =====")
     print("1. Add expense")
     print("2. Show balance")
     print("3. Show expenses")
-    print("4. Quit")
+    print("4. Category summary")
+    print("5. Quit")
 
     choice = int(input("Choose: "))
 
-
     if choice == 1:
-        
         expense = add_expense()
         total_expenses = total_expenses + expense
 
     elif choice == 2:
-
         show_balance(income, total_expenses)
 
     elif choice == 3:
-
         show_expenses()
-        
+
     elif choice == 4:
+        category_summary()
+        
+    elif choice == 5:
         break
