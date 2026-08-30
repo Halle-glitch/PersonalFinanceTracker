@@ -1,43 +1,58 @@
 expenses = []
-
-
-
 total_expenses = 0
 
-while True:
+income = float(input("Income: "))
 
-    print("===== PERSONAL FINANCE TRACKER =====")
+def add_expense():
 
-    print("1. Add expense")
-    print("2. Show balance")
-    print("3. Quit")
-    choice = int(input("Choose:"))
-
-    if choice == "1":
-        income = float(input("Income:"))
-        expense = float(input("Expense cost:"))
-
-    elif choice == "2":
-        print("")
-        print("Current Balance:", income - total_expenses)
-
-    elif choice == "3":
-        break
-
+    category = input("Expense category:")
     expense = float(input("Expense cost:"))
 
     expense_data = {
-        "category": category,
-        "expense": expense
+    "category": category,
+    "expense": expense
     }
 
     expenses.append(expense_data)
 
-    total_expenses = total_expenses + expense
+    return expense
+
+def show_balance(income, total_expenses):
 
     remaining = income - total_expenses
 
-    print("Expense:", expense)
-    print("Remaining:", remaining)
-    print("Expense data:", expense_data)
-    print("All expenses:", expenses)
+    print("")
+    print("Current Balance:", remaining)
+
+def show_expenses():
+
+    for expense_data in expenses:
+        print(expense_data["category"])
+        print(expense_data["expense"])
+
+while True:
+
+    print("===== PERSONAL FINANCE TRACKER =====")
+    print("1. Add expense")
+    print("2. Show balance")
+    print("3. Show expenses")
+    print("4. Quit")
+
+    choice = int(input("Choose: "))
+
+
+    if choice == 1:
+        
+        expense = add_expense()
+        total_expenses = total_expenses + expense
+
+    elif choice == 2:
+
+        show_balance(income, total_expenses)
+
+    elif choice == 3:
+
+        show_expenses()
+        
+    elif choice == 4:
+        break
